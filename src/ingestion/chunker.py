@@ -3,7 +3,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def chunk(documents: list[dict], chunk_size: int = 1000, chunk_overlap: int = 200) -> list[dict]:
     if not documents:
-        raise ValueError("No documents to chunk. The document appears to be empty or unreadable.")
+        return []
 
     separators = ["\n\n", "\n", "• ", ". ", " ", ""]
     splitter = RecursiveCharacterTextSplitter(

@@ -8,6 +8,7 @@ from src.generation.llm import generate_answer
 from src.retrieval.hybrid_retriever import hybrid_search, multi_query_hybrid_search, multi_source_search
 from src.retrieval.query_transform import generate_multi_queries
 from src.store import db
+from src.store.db import save_query_metrics
 from src.store.schemas import ChatRequest, ChatResponse
 
 router = APIRouter(prefix="/collections", tags=["chat"])
@@ -82,4 +83,10 @@ def chat(collection_id: str, payload: ChatRequest):
 
     mc.stop_timer("total")
 
-    return ChatResponse(answer=answer, sources=sources, metrics=mc.to_dict())
+    metrics_dict = mc.to_dict()
+    try:
+        save_query_metrics(collection_id, payload.question, metrics_dict)
+    except Exception:
+        pass  # metrics persistence is best-effort
+
+    return ChatResponse(answer=answer, sources=sources, metrics=metrics_dict)

@@ -284,6 +284,28 @@ with tab_metrics:
                 )
                 st.altair_chart(chart, use_container_width=True)
 
+        # ---- Lifetime Averages ----
+        st.divider()
+        st.subheader("🌍 Lifetime Averages")
+        with st.spinner("Fetching lifetime averages..."):
+            summ_resp = requests.get(f"{API_URL}/collections/{collection_id}/metrics/summary")
+            if summ_resp.ok:
+                summary = summ_resp.json()
+                if summary.get("total_queries", 0) > 0:
+                    l_kpi1, l_kpi2, l_kpi3, l_kpi4 = st.columns(4)
+                    l_kpi1.metric("Total Queries", summary.get("total_queries"))
+                    l_kpi2.metric("Avg Latency", f"{summary.get('avg_total_latency', 0):.2f}s")
+                    
+                    ca = summary.get("avg_citation_accuracy")
+                    l_kpi3.metric("Avg Citation Acc.", f"{ca:.0%}" if ca is not None else "N/A")
+                    
+                    hr = summary.get("avg_hallucination_rate")
+                    l_kpi4.metric("Avg Hallucination", f"{hr:.0%}" if hr is not None else "N/A")
+                else:
+                    st.info("No lifetime metrics available yet.")
+            else:
+                st.error("Failed to fetch lifetime metrics.")
+
         # ---- Session History ----
         if len(history) > 1:
             st.divider()

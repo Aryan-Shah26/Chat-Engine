@@ -33,7 +33,7 @@ def parse_pdf(file_path: str | Path) -> list[dict]:
         doc = fitz.open(file_path)
         for page in doc:
             try:
-                raw_text = page.get_text()
+                raw_text = page.get_text(sort=True)
                 text = clean_extracted_text(raw_text)
             except Exception:
                 # Skip pages that fail text extraction (e.g. corrupt graphic streams)
@@ -60,7 +60,10 @@ def extract_tables(file_path: str | Path) -> list[dict]:
             try:
                 found = page.find_tables()
                 for i, table in enumerate(found.tables):
-                    markdown = table.to_markdown()
+                    try:
+                        markdown = table.to_markdown()
+                    except Exception:
+                        continue
                     cleaned_md = clean_extracted_text(markdown)
                     if not cleaned_md:
                         continue
@@ -96,11 +99,14 @@ def extract_images(file_path: str | Path) -> list[dict]:
     try:
         for page in doc:
             for img_index, img in enumerate(page.get_images(full=True)):
-                xref = img[0]
-                base = doc.extract_image(xref)
-                out_path = out_dir / f"page{page.number + 1}_img{img_index}.{base['ext']}"
-                out_path.write_bytes(base["image"])
-                images.append({"path": str(out_path), "source": file_path.name, "page": page.number + 1})
+                try:
+                    xref = img[0]
+                    base = doc.extract_image(xref)
+                    out_path = out_dir / f"page{page.number + 1}_img{img_index}.{base['ext']}"
+                    out_path.write_bytes(base["image"])
+                    images.append({"path": str(out_path), "source": file_path.name, "page": page.number + 1})
+                except Exception:
+                    continue
         return images
     finally:
         doc.close()

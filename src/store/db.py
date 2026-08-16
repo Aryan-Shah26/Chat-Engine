@@ -22,6 +22,24 @@ CREATE TABLE IF NOT EXISTS documents (
     created_at REAL NOT NULL,
     FOREIGN KEY (collection_id) REFERENCES collections(id)
 );
+CREATE TABLE IF NOT EXISTS query_metrics (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    collection_id TEXT NOT NULL,
+    question TEXT,
+    query_mode TEXT,
+    total_sec REAL,
+    retrieval_sec REAL,
+    generation_sec REAL,
+    citation_accuracy REAL,
+    hallucination_rate REAL,
+    avg_reranker_score REAL,
+    chunks_retrieved INTEGER,
+    citations_extracted INTEGER,
+    citations_verified INTEGER,
+    answer_length_words INTEGER,
+    created_at REAL NOT NULL,
+    FOREIGN KEY (collection_id) REFERENCES collections(id)
+);
 """
 
 
@@ -90,3 +108,53 @@ def list_documents(collection_id: str) -> list[dict]:
             "SELECT * FROM documents WHERE collection_id = ? ORDER BY created_at", (collection_id,)
         ).fetchall()
         return [dict(r) for r in rows]
+
+
+def save_query_metrics(collection_id: str, question: str, metrics: dict) -> None:
+    with get_conn() as conn:
+        conn.execute(
+            """INSERT INTO query_metrics
+               (collection_id, question, query_mode, total_sec, retrieval_sec,
+                generation_sec, citation_accuracy, hallucination_rate,
+                avg_reranker_score, chunks_retrieved, citations_extracted,
+                citations_verified, answer_length_words, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                collection_id,
+                question,
+                metrics.get("query_mode"),
+                metrics.get("total_sec"),
+                metrics.get("retrieval_sec"),
+                metrics.get("generation_sec"),
+                metrics.get("citation_accuracy"),
+                metrics.get("hallucination_rate"),
+                metrics.get("avg_reranker_score"),
+                metrics.get("chunks_retrieved"),
+                metrics.get("citations_extracted"),
+                metrics.get("citations_verified"),
+                metrics.get("answer_length_words"),
+                time.time(),
+            ),
+        )
+
+
+def get_metrics_summary(collection_id: str) -> dict:
+    with get_conn() as conn:
+        row = conn.execute(
+            """SELECT
+                   COUNT(*)                     AS total_queries,
+                   ROUND(AVG(total_sec), 4)     AS avg_total_latency,
+                   ROUND(AVG(retrieval_sec), 4) AS avg_retrieval_latency,
+                   ROUND(AVG(generation_sec), 4) AS avg_generation_latency,
+                   ROUND(AVG(citation_accuracy), 4) AS avg_citation_accuracy,
+                   ROUND(AVG(hallucination_rate), 4) AS avg_hallucination_rate,
+                   ROUND(AVG(avg_reranker_score), 4) AS avg_reranker_score,
+                   ROUND(AVG(chunks_retrieved), 2) AS avg_chunks_retrieved,
+                   SUM(citations_extracted)      AS total_citations_extracted,
+                   SUM(citations_verified)       AS total_citations_verified,
+                   ROUND(AVG(answer_length_words), 1) AS avg_answer_length_words
+               FROM query_metrics
+               WHERE collection_id = ?""",
+            (collection_id,),
+        ).fetchone()
+        return dict(row) if row else {}

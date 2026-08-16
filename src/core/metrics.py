@@ -20,6 +20,18 @@ class MetricsCollector:
     def record(self, key: str, value):
         self._values[key] = value
 
+    @staticmethod
+    def _to_native(val):
+        """Cast numpy/non-native numerics to Python builtins for JSON safety."""
+        if isinstance(val, (list, tuple)):
+            return [MetricsCollector._to_native(v) for v in val]
+        try:
+            if hasattr(val, 'item'):  # numpy scalar
+                return val.item()
+        except Exception:
+            pass
+        return val
+
     def to_dict(self) -> dict:
         """Return all collected metrics as a flat dict."""
         out = {}
@@ -27,7 +39,8 @@ class MetricsCollector:
         for label, elapsed in self._timers.items():
             out[f"{label}_sec"] = elapsed
         # Recorded values
-        out.update(self._values)
+        for k, v in self._values.items():
+            out[k] = self._to_native(v)
         # Derived: citation accuracy & hallucination rate
         extracted = self._values.get("citations_extracted", 0)
         verified = self._values.get("citations_verified", 0)

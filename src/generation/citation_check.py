@@ -11,7 +11,14 @@ CLAIM: {claim}
 Answer:"""
 
 CITATION_PATTERN = re.compile(
-    r"[\[【]([^\[\]【】]+?)(?:\s*[-–—:,]\s*(?:[Pp]age|[Pp]\.?|[Pp])?\s*(\d+)|\s*[-–—]\s*(\d+))?[\]】]"
+    r"[\[【]"
+    r"(?P<source>[^\[\]【】]+?)"       # source filename (non-greedy)
+    r"(?:"
+    r"\s*[-–—:,]\s*"
+    r"(?:[Pp](?:age)?)\.?\s*"
+    r"(?P<page>\d+)"
+    r")?"
+    r"[\]】]"
 )
 
 
@@ -32,11 +39,11 @@ def extract_cited_claims(answer: str) -> list[dict]:
         for sentence in sentences:
             matches = list(CITATION_PATTERN.finditer(sentence))
             for match in matches:
-                source = match.group(1).strip()
+                source = match.group("source").strip()
                 if source.lower() in ("unverified", ""):
                     continue
 
-                page_str = match.group(2) or match.group(3)
+                page_str = match.group("page")
                 page = int(page_str) if page_str and page_str.isdigit() else None
 
                 # Clean claim text for accurate LLM judge evaluation
@@ -73,11 +80,7 @@ def _verify_one(client: LLMClient, claim: dict, retrieved_docs: list) -> dict:
         doc_source = Path(str(doc.metadata.get("source", ""))).name.lower().strip()
         doc_page = str(doc.metadata.get("page", "")).strip()
 
-        source_matches = (
-            doc_source == claim_source
-            or (claim_source and claim_source in doc_source)
-            or (doc_source and doc_source in claim_source)
-        )
+        source_matches = doc_source == claim_source
 
         page_matches = (
             claim_page is None  # no page specified in citation → match any page
@@ -117,8 +120,12 @@ def filter_hallucinated_citations(answer: str, verified_claims: list[dict]) -> s
             else:
                 source_esc = re.escape(claim.get("source", ""))
                 page = claim.get("page")
+                if page is not None:
+                    page_pattern = rf"\s*[-–—:,]\s*(?:[Pp](?:age)?\.?\s*{page})\s*"
+                else:
+                    page_pattern = r"(?:\s*[-–—:,]\s*(?:[Pp](?:age)?\.?\s*\d+))?\s*"
                 pattern = re.compile(
-                    rf"\[\s*{source_esc}\s*(?:[-–—:,]\s*(?:[Pp]age|[Pp]\.?|[Pp])?\s*{page}|\s*[-–—]\s*{page})?\s*\]",
+                    rf"[\[【]\s*{source_esc}{page_pattern}[\]】]",
                     re.IGNORECASE,
                 )
                 answer = pattern.sub("[unverified]", answer)

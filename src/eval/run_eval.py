@@ -45,11 +45,17 @@ def run_faithfulness_eval(client, strategies: dict, dataset_path: str = None) ->
 
 
 if __name__ == "__main__":
+    import sys
     from src.retrieval.retriever import load_chroma_retriever
     from src.retrieval.hybrid_retriever import load_hybrid_index, hybrid_search
 
-    dense_retriever, _ = load_chroma_retriever(top_k=5)
-    _, bm25_retriever, _ = load_hybrid_index(top_k=5)
+    collection_id = sys.argv[1] if len(sys.argv) > 1 else None
+    if not collection_id:
+        print("Usage: python -m src.eval.run_eval <collection_id>")
+        sys.exit(1)
+
+    dense_retriever, _ = load_chroma_retriever(collection_id, top_k=5)
+    _, bm25_retriever, _ = load_hybrid_index(collection_id, top_k=5)
 
     strategies = {
         "dense_only": lambda q: dense_retriever.invoke(q)[:5],

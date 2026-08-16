@@ -20,7 +20,13 @@ def ingest_document(file_path: str | Path, collection_id: str, vectorstore=None,
     chunks = chunk(pages)
 
     if file_path.suffix.lower() == ".pdf":
-        chunks += extract_tables(file_path)  # table chunks are now actually searchable
+        try:
+            chunks += extract_tables(file_path)
+        except Exception:
+            pass  # table extraction is best-effort
+
+    if not chunks:
+        raise ValueError(f"No extractable text found in '{file_path.name}'. The document may be scanned or image-only.")
 
     if vectorstore is None:
         dense_r, bm25_r, vs = build_hybrid_index(chunks, collection_id, top_k=top_k)
