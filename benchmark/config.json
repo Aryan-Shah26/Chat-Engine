@@ -1,0 +1,6 @@
+{
+  "top_k": 5,
+  "warmup_runs": 2,
+  "timed_runs": 3,
+  "dataset": "data/eval_qa.json"
+}
