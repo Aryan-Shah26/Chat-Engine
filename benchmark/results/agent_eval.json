@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-19T05:41:42.504796+00:00",
+  "systems": {
+    "hybrid": {
+      "n_answerable": 5,
+      "n_unanswerable": 1,
+      "n_borderline": 2,
+      "errors": 0,
+      "recall@k": {
+        "mean": 0.8,
+        "ci95": [
+          0.4,
+          1.0
+        ],
+        "n": 5
+      },
+      "correctness_credit": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "strictly_correct": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.714,
+        "ci95": [
+          0.429,
+          1.0
+        ],
+        "n": 7
+      },
+      "refusal_rate_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "abstain_rate_borderline": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "citation_validity": 1.0,
+      "latency_sec": {
+        "avg": 1.99,
+        "p50": 2.02,
+        "p95": 2.2
+      },
+      "llm_calls_avg": 1,
+      "judged": 6
+    },
+    "multi_query": {
+      "n_answerable": 5,
+      "n_unanswerable": 1,
+      "n_borderline": 2,
+      "errors": 0,
+      "recall@k": {
+        "mean": 0.8,
+        "ci95": [
+          0.4,
+          1.0
+        ],
+        "n": 5
+      },
+      "correctness_credit": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "strictly_correct": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.857,
+        "ci95": [
+          0.571,
+          1.0
+        ],
+        "n": 7
+      },
+      "refusal_rate_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "abstain_rate_borderline": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "citation_validity": 0.857,
+      "latency_sec": {
+        "avg": 10.82,
+        "p50": 2.66,
+        "p95": 25.15
+      },
+      "llm_calls_avg": 2.75,
+      "judged": 6
+    },
+    "agent": {
+      "n_answerable": 5,
+      "n_unanswerable": 1,
+      "n_borderline": 2,
+      "errors": 0,
+      "recall@k": {
+        "mean": 0.8,
+        "ci95": [
+          0.4,
+          1.0
+        ],
+        "n": 5
+      },
+      "correctness_credit": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "strictly_correct": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.857,
+        "ci95": [
+          0.571,
+          1.0
+        ],
+        "n": 7
+      },
+      "refusal_rate_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "abstain_rate_borderline": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "citation_validity": 1.0,
+      "latency_sec": {
+        "avg": 21.07,
+        "p50": 3.5,
+        "p95": 74.67
+      },
+      "llm_calls_avg": 5.5,
+      "judged": 6,
+      "retry_rate": 0.375,
+      "critic_first_confidence": {
+        "mean": 0.631,
+        "frac_zero": 0.25
+      }
+    }
+  },
+  "paired_differences": {
+    "agent - hybrid": {
+      "correct": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.143,
+        "ci95": [
+          0.0,
+          0.429
+        ],
+        "n": 7
+      },
+      "recall": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      }
+    },
+    "agent - multi_query": {
+      "correct": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 7
+      },
+      "recall": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      }
+    },
+    "multi_query - hybrid": {
+      "correct": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "faithful": {
+        "mean": 0.143,
+        "ci95": [
+          0.0,
+          0.429
+        ],
+        "n": 7
+      },
+      "recall": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      }
+    }
+  }
+}

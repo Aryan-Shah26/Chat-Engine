@@ -1,0 +1,86 @@
+[
+ {
+  "jid": "j000",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j006",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j001",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j007",
+  "correctness": "correct",
+  "faithful": false,
+  "refused": null,
+  "note": "invented claim: easy to cheat"
+ },
+ {
+  "jid": "j002",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j003",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j008",
+  "correctness": "correct",
+  "faithful": false,
+  "refused": null,
+  "note": "unsupported linear/exponential receptive-field claims"
+ },
+ {
+  "jid": "j009",
+  "correctness": "correct",
+  "faithful": false,
+  "refused": null,
+  "note": "unsupported linear receptive-field growth claim"
+ },
+ {
+  "jid": "j004",
+  "correctness": "correct",
+  "faithful": false,
+  "refused": null,
+  "note": "unsupported linear receptive-field growth claim"
+ },
+ {
+  "jid": "j010",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j005",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ },
+ {
+  "jid": "j011",
+  "correctness": "correct",
+  "faithful": true,
+  "refused": null,
+  "note": "ok"
+ }
+]

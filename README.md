@@ -74,7 +74,7 @@ cp .env.example .env   # add your GROQ_API_KEY
 
 ```bash
 uvicorn src.api.main:app --reload          # API on :8000
-streamlit run ui/app.py                    # UI on :8501
+streamlit run ui/app.py                    # UI on :8501 (run from the repo root so .streamlit/config.toml, the theme, is found)
 ```
 
 ## Run with Docker
@@ -104,14 +104,32 @@ curl -X POST localhost:8000/collections/{id}/documents -F "file=@doc.pdf"
 curl -X POST localhost:8000/collections/{id}/chat \
   -H "Content-Type: application/json" \
   -d '{"question": "What is the termination clause?", "mode": "hybrid"}'
+
+# Same, streamed as newline-delimited JSON events: status, token, then final (answer, sources, passages, metrics)
+curl -N -X POST localhost:8000/collections/{id}/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the termination clause?", "mode": "hybrid"}'
 ```
 
 ---
 
+## Evaluation
+
+Retrieval is benchmarked on 154 answerable questions over 11 papers, plus paraphrase and added-paper sets, with bootstrap
+confidence intervals and paired comparisons. Findings, all measured:
+
+- Cross-encoder reranking of the top 20 fused candidates is the largest single lever, and 20 candidates is the sweet spot
+  (deeper gains nothing; a larger reranker gains nothing at about 6x the latency).
+- BM25 alone matches hybrid when questions share the passage's wording; hybrid wins clearly when they don't.
+- The default configuration is about 3x faster than the original with no measurable quality change.
+
+Method, datasets, caveats and how to reproduce: [`benchmark/README.md`](benchmark/README.md). Agent-level metrics
+(faithfulness, refusal) rest on a small sample so far and are not claimed here.
+
 ## Tech Stack
 
 FastAPI · LangGraph · LangChain · ChromaDB · BM25 (rank_bm25) · sentence-transformers
-(embeddings + cross-encoder reranking) · Groq (Llama 3.3 / 3.1) · SQLite · Streamlit · Docker
+(embeddings + cross-encoder reranking) · Groq (`gpt-oss-120b` answers, `gpt-oss-20b` critic; configurable in `src/core/config.py`) · SQLite · Streamlit · Docker
 
 ## License
 

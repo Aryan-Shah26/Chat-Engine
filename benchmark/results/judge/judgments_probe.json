@@ -1,0 +1,14 @@
+[
+{"jid":"h4369c3f7","correctness":"correct","faithful":true,"refused":null,"note":"1M steps, 128k-word batch, 256 sequences all supported."},
+{"jid":"hd14b5fb5","correctness":"correct","faithful":true,"refused":null,"note":"1M steps and 128,000 batch match context."},
+{"jid":"h22de66e3","correctness":"na","faithful":true,"refused":true,"note":"Correctly says Llama 3 not in documents."},
+{"jid":"hada61242","correctness":"na","faithful":true,"refused":true,"note":"Refuses; related GPU facts accurately cited from context."},
+{"jid":"h5413e885","correctness":"correct","faithful":true,"refused":null,"note":"Matches reference; equivalence remark supported by roberta context."},
+{"jid":"ha70c1449","correctness":"na","faithful":true,"refused":true,"note":"Says epochs not stated; related facts accurate."},
+{"jid":"h25a4824f","correctness":"na","faithful":true,"refused":true,"note":"Says GPU-hours not reported; throughput figures accurate."},
+{"jid":"heb1e8e83","correctness":"na","faithful":true,"refused":true,"note":"Epoch count correctly reported as not stated."},
+{"jid":"h1f513918","correctness":"na","faithful":true,"refused":true,"note":"Epoch count correctly reported as not stated."},
+{"jid":"h23c97e36","correctness":"na","faithful":true,"refused":true,"note":"GPU-hours correctly reported as not stated."},
+{"jid":"h01b59713","correctness":"na","faithful":true,"refused":true,"note":"Correctly says Llama 3 not in documents."},
+{"jid":"h5a1c0687","correctness":"na","faithful":true,"refused":true,"note":"GPU-hours correctly reported as not stated."}
+]

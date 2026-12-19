@@ -1,0 +1,2258 @@
+{
+  "generated_at": "2026-12-16T18:29:37.682248+00:00",
+  "collection_id": "eval-public-v2",
+  "dataset": "benchmark/datasets/eval_v2_draft.json",
+  "dataset_size": 57,
+  "reviewed": 0,
+  "skipped": {
+    "unanswerable": 16,
+    "unreviewed": 0
+  },
+  "top_k": 5,
+  "quality": {
+    "dense": {
+      "recall@k": 0.6316,
+      "mrr": 0.4874,
+      "context_precision@k": 0.1684,
+      "avg_chunks": 5,
+      "avg_sources": 1.25
+    },
+    "bm25": {
+      "recall@k": 0.8158,
+      "mrr": 0.6211,
+      "context_precision@k": 0.1789,
+      "avg_chunks": 5,
+      "avg_sources": 1.81
+    },
+    "hybrid_rrf_rerank": {
+      "recall@k": 0.8158,
+      "mrr": 0.7316,
+      "context_precision@k": 0.1825,
+      "avg_chunks": 5,
+      "avg_sources": 1.28
+    }
+  },
+  "latency": {
+    "dense": {
+      "avg_sec": 0.0213,
+      "p50_sec": 0.0211,
+      "p95_sec": 0.0273,
+      "min_sec": 0.0167,
+      "max_sec": 0.0309
+    },
+    "bm25": {
+      "avg_sec": 0.0022,
+      "p50_sec": 0.0019,
+      "p95_sec": 0.0035,
+      "min_sec": 0.0013,
+      "max_sec": 0.0045
+    },
+    "hybrid_rrf_rerank": {
+      "avg_sec": 2.378,
+      "p50_sec": 2.3286,
+      "p95_sec": 3.1897,
+      "min_sec": 1.5001,
+      "max_sec": 3.5947
+    }
+  },
+  "results": {
+    "dense": {
+      "overall": {
+        "n": 57,
+        "recall@k": {
+          "mean": 0.6316,
+          "ci95": [
+            0.5175,
+            0.7456
+          ]
+        },
+        "mrr": {
+          "mean": 0.4874,
+          "ci95": [
+            0.3819,
+            0.6023
+          ]
+        },
+        "context_precision@k": {
+          "mean": 0.1684,
+          "ci95": [
+            0.1333,
+            0.207
+          ]
+        },
+        "latency": {
+          "avg_sec": 0.0213,
+          "p50_sec": 0.0211,
+          "p95_sec": 0.0273,
+          "min_sec": 0.0167,
+          "max_sec": 0.0309
+        },
+        "avg_chunks": 5,
+        "avg_sources": 1.25
+      },
+      "by_type": {
+        "multi": {
+          "n": 4,
+          "recall@k": {
+            "mean": 0.5,
+            "ci95": [
+              0.125,
+              0.875
+            ]
+          },
+          "mrr": {
+            "mean": 0.625,
+            "ci95": [
+              0.125,
+              1.0
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.3,
+            "ci95": [
+              0.1,
+              0.5
+            ]
+          },
+          "latency": {
+            "avg_sec": 0.0212,
+            "p50_sec": 0.0212,
+            "p95_sec": 0.0215,
+            "min_sec": 0.0209,
+            "max_sec": 0.0215
+          },
+          "avg_chunks": 5,
+          "avg_sources": 1.5
+        },
+        "single": {
+          "n": 53,
+          "recall@k": {
+            "mean": 0.6415,
+            "ci95": [
+              0.4906,
+              0.7736
+            ]
+          },
+          "mrr": {
+            "mean": 0.477,
+            "ci95": [
+              0.3607,
+              0.595
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.1585,
+            "ci95": [
+              0.1208,
+              0.1962
+            ]
+          },
+          "latency": {
+            "avg_sec": 0.0213,
+            "p50_sec": 0.0211,
+            "p95_sec": 0.0277,
+            "min_sec": 0.0167,
+            "max_sec": 0.0309
+          },
+          "avg_chunks": 5,
+          "avg_sources": 1.23
+        }
+      }
+    },
+    "bm25": {
+      "overall": {
+        "n": 57,
+        "recall@k": {
+          "mean": 0.8158,
+          "ci95": [
+            0.7105,
+            0.9035
+          ]
+        },
+        "mrr": {
+          "mean": 0.6211,
+          "ci95": [
+            0.5129,
+            0.7222
+          ]
+        },
+        "context_precision@k": {
+          "mean": 0.1789,
+          "ci95": [
+            0.1544,
+            0.2
+          ]
+        },
+        "latency": {
+          "avg_sec": 0.0022,
+          "p50_sec": 0.0019,
+          "p95_sec": 0.0035,
+          "min_sec": 0.0013,
+          "max_sec": 0.0045
+        },
+        "avg_chunks": 5,
+        "avg_sources": 1.81
+      },
+      "by_type": {
+        "multi": {
+          "n": 4,
+          "recall@k": {
+            "mean": 0.625,
+            "ci95": [
+              0.5,
+              0.875
+            ]
+          },
+          "mrr": {
+            "mean": 0.6875,
+            "ci95": [
+              0.375,
+              1.0
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.3,
+            "ci95": [
+              0.2,
+              0.4
+            ]
+          },
+          "latency": {
+            "avg_sec": 0.003,
+            "p50_sec": 0.0025,
+            "p95_sec": 0.0043,
+            "min_sec": 0.0023,
+            "max_sec": 0.0045
+          },
+          "avg_chunks": 5,
+          "avg_sources": 2.5
+        },
+        "single": {
+          "n": 53,
+          "recall@k": {
+            "mean": 0.8302,
+            "ci95": [
+              0.717,
+              0.9245
+            ]
+          },
+          "mrr": {
+            "mean": 0.616,
+            "ci95": [
+              0.5113,
+              0.7252
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.1698,
+            "ci95": [
+              0.1472,
+              0.1925
+            ]
+          },
+          "latency": {
+            "avg_sec": 0.0021,
+            "p50_sec": 0.0019,
+            "p95_sec": 0.0033,
+            "min_sec": 0.0013,
+            "max_sec": 0.0042
+          },
+          "avg_chunks": 5,
+          "avg_sources": 1.75
+        }
+      }
+    },
+    "hybrid_rrf_rerank": {
+      "overall": {
+        "n": 57,
+        "recall@k": {
+          "mean": 0.8158,
+          "ci95": [
+            0.7193,
+            0.9035
+          ]
+        },
+        "mrr": {
+          "mean": 0.7316,
+          "ci95": [
+            0.6289,
+            0.8275
+          ]
+        },
+        "context_precision@k": {
+          "mean": 0.1825,
+          "ci95": [
+            0.1579,
+            0.207
+          ]
+        },
+        "latency": {
+          "avg_sec": 2.378,
+          "p50_sec": 2.3286,
+          "p95_sec": 3.1897,
+          "min_sec": 1.5001,
+          "max_sec": 3.5947
+        },
+        "avg_chunks": 5,
+        "avg_sources": 1.28
+      },
+      "by_type": {
+        "multi": {
+          "n": 4,
+          "recall@k": {
+            "mean": 0.625,
+            "ci95": [
+              0.5,
+              0.875
+            ]
+          },
+          "mrr": {
+            "mean": 0.8333,
+            "ci95": [
+              0.5,
+              1.0
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.3,
+            "ci95": [
+              0.2,
+              0.4
+            ]
+          },
+          "latency": {
+            "avg_sec": 2.5758,
+            "p50_sec": 2.4717,
+            "p95_sec": 3.0687,
+            "min_sec": 2.2215,
+            "max_sec": 3.138
+          },
+          "avg_chunks": 5,
+          "avg_sources": 2
+        },
+        "single": {
+          "n": 53,
+          "recall@k": {
+            "mean": 0.8302,
+            "ci95": [
+              0.7358,
+              0.9245
+            ]
+          },
+          "mrr": {
+            "mean": 0.7239,
+            "ci95": [
+              0.6097,
+              0.8324
+            ]
+          },
+          "context_precision@k": {
+            "mean": 0.1736,
+            "ci95": [
+              0.1509,
+              0.1962
+            ]
+          },
+          "latency": {
+            "avg_sec": 2.3631,
+            "p50_sec": 2.3286,
+            "p95_sec": 3.2206,
+            "min_sec": 1.5001,
+            "max_sec": 3.5947
+          },
+          "avg_chunks": 5,
+          "avg_sources": 1.23
+        }
+      }
+    }
+  },
+  "per_query": {
+    "dense": [
+      {
+        "id": "q000",
+        "type": "single",
+        "question": "When the Transformer paper compares self-attention to recurrent and convolutional layers, what is the first of the three criteria it uses?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021096200000101817,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q001",
+        "type": "single",
+        "question": "How many identical layers are stacked in the Transformer decoder?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.0185961999995925,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q002",
+        "type": "single",
+        "question": "How little training time and hardware did the Transformer need to reach state-of-the-art translation quality?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021154000000024098,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q003",
+        "type": "single",
+        "question": "On English constituency parsing, how does the Transformer compare to the BerkeleyParser when trained only on the Wall Street Journal data?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021674100000382168,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q004",
+        "type": "single",
+        "question": "What is intra-attention, as used in sequence models?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.019309100000100443,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q005",
+        "type": "single",
+        "question": "Why do convolutional layers with a small kernel need many layers to link every input position to every output position, and how many for contiguous kernels?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.021521900000152527,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q006",
+        "type": "single",
+        "question": "How many parallel attention heads does the Transformer use in its multi-head attention?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.019371899999896414,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q007",
+        "type": "single",
+        "question": "In the Transformer ablation study, what happens to translation quality when the attention key dimension is made smaller?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.022081900000557653,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q008",
+        "type": "single",
+        "question": "What BLEU score did the large Transformer reach on WMT 2014 English-to-French translation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.019637400000647176,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q009",
+        "type": "single",
+        "question": "When evaluating the large Transformer for translation, how many of the final checkpoints were averaged together?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.01742730000114534,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q010",
+        "type": "single",
+        "question": "At which points in the Transformer is dropout applied during training?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.016773800000009942,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q011",
+        "type": "single",
+        "question": "What overall structure do most competitive neural sequence transduction models share, according to the Transformer paper's architecture section?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.017712599999867962,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q012",
+        "type": "single",
+        "question": "By roughly how much does pre-training BERT-Base for 1M steps instead of 500k steps improve its MNLI accuracy?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.021433500000057393,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q013",
+        "type": "single",
+        "question": "In BERT's masked language model pre-training, how is the deep bidirectional representation trained and what share of WordPiece tokens gets hidden?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.022572600000785314,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q014",
+        "type": "single",
+        "question": "What overall score did the large BERT variant reach on the official GLUE leaderboard, and what did OpenAI GPT score?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.019380400000954978,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q015",
+        "type": "single",
+        "question": "How does ELMo form the contextual representation of each token from its two language models?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.019610400000601658,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q016",
+        "type": "single",
+        "question": "When BERT's data generator picks token positions for prediction, what are the chances the token is swapped for the mask symbol, a random token, or left unchanged?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.02446619999864197,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q017",
+        "type": "single",
+        "question": "How many parameters do the base and large versions of BERT have?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.01884530000097584,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q018",
+        "type": "single",
+        "question": "Why does BERT use different masking strategies during pre-training rather than always inserting the mask symbol?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.022433800000726478,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q019",
+        "type": "single",
+        "question": "In the BERT model-size experiments, how many labeled training examples does the MRPC task have, and did bigger models still help on it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.022879899999679765,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q020",
+        "type": "single",
+        "question": "How were the BERT model-size ablation results on GLUE tasks averaged to reduce noise?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.01980129999901692,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q021",
+        "type": "single",
+        "question": "Why did the BERT authors prefer one bidirectional model over training separate left-to-right and right-to-left models and concatenating them like ELMo?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021261500000036904,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q022",
+        "type": "single",
+        "question": "Besides masked language modeling, which second pre-training task does BERT use, and what does it train?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021071900000606547,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q023",
+        "type": "single",
+        "question": "For how many NLP tasks did BERT push the state of the art?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.02139320000060252,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q024",
+        "type": "single",
+        "question": "What is the benefit of pre-training sentence or document encoders on unlabeled text and then fine-tuning them on a supervised task?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.019926200000554672,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q025",
+        "type": "single",
+        "question": "Why was one GLUE dataset left out of BERT's evaluation, and what baseline accuracy was involved?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.02382489999945392,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q026",
+        "type": "single",
+        "question": "How are sentence pairs built for BERT's binarized next sentence prediction pre-training?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.019310700001369696,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q027",
+        "type": "multi",
+        "question": "On which benchmarks do BERT and RAG each report state-of-the-art or leading results, and what GLUE score did BERT-Large reach compared with OpenAI GPT?",
+        "recall@k": 0.5,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.02116079999905196,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q028",
+        "type": "multi",
+        "question": "How does LoRA initialize its modules for DeBERTa on MRPC, RTE and STS-B, and how does that compare with how RAG initializes its retriever?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.02131560000088939,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q029",
+        "type": "single",
+        "question": "In low-rank adaptation of GPT-2 Medium on the E2E NLG Challenge, at which ranks do validation loss and BLEU each peak?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.022843999999167863,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q030",
+        "type": "single",
+        "question": "Why do LoRA's learned weights add no inference delay, unlike bottleneck adapter layers inserted into a network?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.020053300000654417,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q031",
+        "type": "single",
+        "question": "What fundamental drawback of prefix tuning comes from setting aside part of the input sequence for adaptation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.020987500000046566,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q032",
+        "type": "single",
+        "question": "What are the two ways LoRA is combined with prefix methods in the WikiSQL and MNLI experiments?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.017721800000799703,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q033",
+        "type": "single",
+        "question": "On WikiSQL and MultiNLI, how small can the LoRA rank be when adapting both query and value projections and still work?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.02061119999962102,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q034",
+        "type": "single",
+        "question": "How are LoRA modules initialized for DeBERTa on MRPC, RTE and STS-B, and how are results aggregated?",
+        "recall@k": 1.0,
+        "mrr": 0.2,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.01794080000036047,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q035",
+        "type": "single",
+        "question": "What kind of task is WikiSQL and how many training examples does it have?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.016715000001568114,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q036",
+        "type": "single",
+        "question": "Which LoRA update matrix appears to have a higher intrinsic rank, the query or the value one, and what evidence shows it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.017705099999147933,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q037",
+        "type": "single",
+        "question": "What parameter budget was used on GPT-3 175B when comparing which attention weights to adapt with LoRA?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0178100999983144,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q038",
+        "type": "single",
+        "question": "Why do adapter layers slow inference in small-batch online settings even though they have few parameters?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.018583300001409953,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q039",
+        "type": "single",
+        "question": "In prefix-embedding tuning, what is trainable about the inserted special tokens, and how does the parameter count scale?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.021093600000313018,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q040",
+        "type": "single",
+        "question": "How large can the inference latency slow-down from adapter layers get in an online short-sequence scenario?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.01968950000082259,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q041",
+        "type": "single",
+        "question": "How similar are the top directions of LoRA's update matrix to the top directions of the pretrained weights?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.017640899999605608,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q042",
+        "type": "single",
+        "question": "How many categories does the WebNLG dataset have and how many are seen during training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.018679999999221764,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q043",
+        "type": "multi",
+        "question": "The Transformer encoder layer is built from two sub-layers; which of those sub-layer types does LoRA adapt and which does it freeze when applied to a Transformer?",
+        "recall@k": 0.5,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.021532499999011634,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q044",
+        "type": "multi",
+        "question": "What practical cost does the Transformer's attention-only design reduce compared with recurrent models, and what cost does LoRA reduce compared with full fine-tuning of large language models?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.6,
+        "latency_sec": 0.020893299999443116,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q045",
+        "type": "single",
+        "question": "Which pre-trained sequence-to-sequence network serves as the generator in the RAG models, and how large is it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.023012699999526376,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q046",
+        "type": "single",
+        "question": "Why did the RAG authors evaluate TriviaQA on two different test sets, and which splits were they?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.019250200000897166,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q047",
+        "type": "single",
+        "question": "How did RAG handle CuratedTrec, whose gold answers are regular expressions, to obtain a usable training target for answer generation?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.026734700000815792,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q048",
+        "type": "single",
+        "question": "By how much did RAG-Sequence beat the plain BART baseline on the Open MS-MARCO natural language generation task?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.02952999999979511,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q049",
+        "type": "single",
+        "question": "How is the retriever in RAG initialized and what is its document index called?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.028835799999797018,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q050",
+        "type": "single",
+        "question": "What happened to the crowd annotators who failed the control items in the RAG factuality human evaluation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.025400500000614556,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q051",
+        "type": "single",
+        "question": "On which open-domain question answering benchmarks does RAG set the best published scores?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.02363829999922018,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q052",
+        "type": "single",
+        "question": "Why might the token-level marginalization variant of RAG be the best fit for generating Jeopardy clues?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.026092599999174126,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q053",
+        "type": "single",
+        "question": "How does RAG differ from retrieve-and-edit methods that fetch a similar training pair and revise it?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.030948699999498785,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q054",
+        "type": "single",
+        "question": "What is the answer-from-clue format used to build the question-generation task for evaluating RAG outside standard QA?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.02687100000002829,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q055",
+        "type": "single",
+        "question": "How does RAG-Sequence estimate the probability of a candidate output that was missing from some documents' beam search results?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.024691300000995398,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q056",
+        "type": "single",
+        "question": "What capability does drawing a different retrieved document for every output word give a RAG generator?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.022702700000081677,
+        "chunks": 5,
+        "sources": 1
+      }
+    ],
+    "bm25": [
+      {
+        "id": "q000",
+        "type": "single",
+        "question": "When the Transformer paper compares self-attention to recurrent and convolutional layers, what is the first of the three criteria it uses?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.003891500000463566,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q001",
+        "type": "single",
+        "question": "How many identical layers are stacked in the Transformer decoder?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0014699000003020046,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q002",
+        "type": "single",
+        "question": "How little training time and hardware did the Transformer need to reach state-of-the-art translation quality?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0033714000001054956,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q003",
+        "type": "single",
+        "question": "On English constituency parsing, how does the Transformer compare to the BerkeleyParser when trained only on the Wall Street Journal data?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.003218899999410496,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q004",
+        "type": "single",
+        "question": "What is intra-attention, as used in sequence models?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.001458600001569721,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q005",
+        "type": "single",
+        "question": "Why do convolutional layers with a small kernel need many layers to link every input position to every output position, and how many for contiguous kernels?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0031718000009277603,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q006",
+        "type": "single",
+        "question": "How many parallel attention heads does the Transformer use in its multi-head attention?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0015370000000984874,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q007",
+        "type": "single",
+        "question": "In the Transformer ablation study, what happens to translation quality when the attention key dimension is made smaller?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.002089099998556776,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q008",
+        "type": "single",
+        "question": "What BLEU score did the large Transformer reach on WMT 2014 English-to-French translation?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0021213999989413423,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q009",
+        "type": "single",
+        "question": "When evaluating the large Transformer for translation, how many of the final checkpoints were averaged together?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0018703000005189097,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q010",
+        "type": "single",
+        "question": "At which points in the Transformer is dropout applied during training?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0012932999998156447,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q011",
+        "type": "single",
+        "question": "What overall structure do most competitive neural sequence transduction models share, according to the Transformer paper's architecture section?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017757000005076407,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q012",
+        "type": "single",
+        "question": "By roughly how much does pre-training BERT-Base for 1M steps instead of 500k steps improve its MNLI accuracy?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0020859000014752382,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q013",
+        "type": "single",
+        "question": "In BERT's masked language model pre-training, how is the deep bidirectional representation trained and what share of WordPiece tokens gets hidden?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0025712000006024027,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q014",
+        "type": "single",
+        "question": "What overall score did the large BERT variant reach on the official GLUE leaderboard, and what did OpenAI GPT score?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0019858999985444825,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q015",
+        "type": "single",
+        "question": "How does ELMo form the contextual representation of each token from its two language models?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0015323999996326165,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q016",
+        "type": "single",
+        "question": "When BERT's data generator picks token positions for prediction, what are the chances the token is swapped for the mask symbol, a random token, or left unchanged?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.004219100001137122,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q017",
+        "type": "single",
+        "question": "How many parameters do the base and large versions of BERT have?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0017067999997379957,
+        "chunks": 5,
+        "sources": 4
+      },
+      {
+        "id": "q018",
+        "type": "single",
+        "question": "Why does BERT use different masking strategies during pre-training rather than always inserting the mask symbol?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0028330000004643807,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q019",
+        "type": "single",
+        "question": "In the BERT model-size experiments, how many labeled training examples does the MRPC task have, and did bigger models still help on it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0027073999990534503,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q020",
+        "type": "single",
+        "question": "How were the BERT model-size ablation results on GLUE tasks averaged to reduce noise?",
+        "recall@k": 1.0,
+        "mrr": 0.2,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.002222000000983826,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q021",
+        "type": "single",
+        "question": "Why did the BERT authors prefer one bidirectional model over training separate left-to-right and right-to-left models and concatenating them like ELMo?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0023130999998102197,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q022",
+        "type": "single",
+        "question": "Besides masked language modeling, which second pre-training task does BERT use, and what does it train?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0016443000004073838,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q023",
+        "type": "single",
+        "question": "For how many NLP tasks did BERT push the state of the art?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017399999996996485,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q024",
+        "type": "single",
+        "question": "What is the benefit of pre-training sentence or document encoders on unlabeled text and then fine-tuning them on a supervised task?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.002643499999976484,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q025",
+        "type": "single",
+        "question": "Why was one GLUE dataset left out of BERT's evaluation, and what baseline accuracy was involved?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.001832599999033846,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q026",
+        "type": "single",
+        "question": "How are sentence pairs built for BERT's binarized next sentence prediction pre-training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.001564199999847915,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q027",
+        "type": "multi",
+        "question": "On which benchmarks do BERT and RAG each report state-of-the-art or leading results, and what GLUE score did BERT-Large reach compared with OpenAI GPT?",
+        "recall@k": 0.5,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0024092000003292924,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q028",
+        "type": "multi",
+        "question": "How does LoRA initialize its modules for DeBERTa on MRPC, RTE and STS-B, and how does that compare with how RAG initializes its retriever?",
+        "recall@k": 0.5,
+        "mrr": 0.5,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.0022749999989173375,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q029",
+        "type": "single",
+        "question": "In low-rank adaptation of GPT-2 Medium on the E2E NLG Challenge, at which ranks do validation loss and BLEU each peak?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0020620999985112576,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q030",
+        "type": "single",
+        "question": "Why do LoRA's learned weights add no inference delay, unlike bottleneck adapter layers inserted into a network?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.001604600000064238,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q031",
+        "type": "single",
+        "question": "What fundamental drawback of prefix tuning comes from setting aside part of the input sequence for adaptation?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0016568999999435619,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q032",
+        "type": "single",
+        "question": "What are the two ways LoRA is combined with prefix methods in the WikiSQL and MNLI experiments?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0018475000015314436,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q033",
+        "type": "single",
+        "question": "On WikiSQL and MultiNLI, how small can the LoRA rank be when adapting both query and value projections and still work?",
+        "recall@k": 1.0,
+        "mrr": 0.2,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.00200089999998454,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q034",
+        "type": "single",
+        "question": "How are LoRA modules initialized for DeBERTa on MRPC, RTE and STS-B, and how are results aggregated?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.0016661000008753035,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q035",
+        "type": "single",
+        "question": "What kind of task is WikiSQL and how many training examples does it have?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0013689999996131519,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q036",
+        "type": "single",
+        "question": "Which LoRA update matrix appears to have a higher intrinsic rank, the query or the value one, and what evidence shows it?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0020666000000346685,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q037",
+        "type": "single",
+        "question": "What parameter budget was used on GPT-3 175B when comparing which attention weights to adapt with LoRA?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017712000008032192,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q038",
+        "type": "single",
+        "question": "Why do adapter layers slow inference in small-batch online settings even though they have few parameters?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.002321599999049795,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q039",
+        "type": "single",
+        "question": "In prefix-embedding tuning, what is trainable about the inserted special tokens, and how does the parameter count scale?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0019345000000612345,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q040",
+        "type": "single",
+        "question": "How large can the inference latency slow-down from adapter layers get in an online short-sequence scenario?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0016125000001920853,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q041",
+        "type": "single",
+        "question": "How similar are the top directions of LoRA's update matrix to the top directions of the pretrained weights?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0019314000001031673,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q042",
+        "type": "single",
+        "question": "How many categories does the WebNLG dataset have and how many are seen during training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0015118999999685911,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q043",
+        "type": "multi",
+        "question": "The Transformer encoder layer is built from two sub-layers; which of those sub-layer types does LoRA adapt and which does it freeze when applied to a Transformer?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 0.0026837999994313577,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q044",
+        "type": "multi",
+        "question": "What practical cost does the Transformer's attention-only design reduce compared with recurrent models, and what cost does LoRA reduce compared with full fine-tuning of large language models?",
+        "recall@k": 0.5,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.004543299999568262,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q045",
+        "type": "single",
+        "question": "Which pre-trained sequence-to-sequence network serves as the generator in the RAG models, and how large is it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0028619999993679812,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q046",
+        "type": "single",
+        "question": "Why did the RAG authors evaluate TriviaQA on two different test sets, and which splits were they?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.002612599999338272,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q047",
+        "type": "single",
+        "question": "How did RAG handle CuratedTrec, whose gold answers are regular expressions, to obtain a usable training target for answer generation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0032381999990320764,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q048",
+        "type": "single",
+        "question": "By how much did RAG-Sequence beat the plain BART baseline on the Open MS-MARCO natural language generation task?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0020349000005808193,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q049",
+        "type": "single",
+        "question": "How is the retriever in RAG initialized and what is its document index called?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0019644000003609108,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q050",
+        "type": "single",
+        "question": "What happened to the crowd annotators who failed the control items in the RAG factuality human evaluation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017776999993657228,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q051",
+        "type": "single",
+        "question": "On which open-domain question answering benchmarks does RAG set the best published scores?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 0.0014014000007591676,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q052",
+        "type": "single",
+        "question": "Why might the token-level marginalization variant of RAG be the best fit for generating Jeopardy clues?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017123000015999423,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q053",
+        "type": "single",
+        "question": "How does RAG differ from retrieve-and-edit methods that fetch a similar training pair and revise it?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017434999990655342,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q054",
+        "type": "single",
+        "question": "What is the answer-from-clue format used to build the question-generation task for evaluating RAG outside standard QA?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0017680000000837026,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q055",
+        "type": "single",
+        "question": "How does RAG-Sequence estimate the probability of a candidate output that was missing from some documents' beam search results?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.0019126000006508548,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q056",
+        "type": "single",
+        "question": "What capability does drawing a different retrieved document for every output word give a RAG generator?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 0.001568700001371326,
+        "chunks": 5,
+        "sources": 1
+      }
+    ],
+    "hybrid_rrf_rerank": [
+      {
+        "id": "q000",
+        "type": "single",
+        "question": "When the Transformer paper compares self-attention to recurrent and convolutional layers, what is the first of the three criteria it uses?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.5001489000005677,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q001",
+        "type": "single",
+        "question": "How many identical layers are stacked in the Transformer decoder?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.580544700000246,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q002",
+        "type": "single",
+        "question": "How little training time and hardware did the Transformer need to reach state-of-the-art translation quality?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.111057599999185,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q003",
+        "type": "single",
+        "question": "On English constituency parsing, how does the Transformer compare to the BerkeleyParser when trained only on the Wall Street Journal data?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.181242900000143,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q004",
+        "type": "single",
+        "question": "What is intra-attention, as used in sequence models?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.6594970999994985,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q005",
+        "type": "single",
+        "question": "Why do convolutional layers with a small kernel need many layers to link every input position to every output position, and how many for contiguous kernels?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.6505434999999125,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q006",
+        "type": "single",
+        "question": "How many parallel attention heads does the Transformer use in its multi-head attention?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.6833502000008593,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q007",
+        "type": "single",
+        "question": "In the Transformer ablation study, what happens to translation quality when the attention key dimension is made smaller?",
+        "recall@k": 1.0,
+        "mrr": 0.25,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.7585889999991196,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q008",
+        "type": "single",
+        "question": "What BLEU score did the large Transformer reach on WMT 2014 English-to-French translation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6397440000000643,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q009",
+        "type": "single",
+        "question": "When evaluating the large Transformer for translation, how many of the final checkpoints were averaged together?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.118838099999266,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q010",
+        "type": "single",
+        "question": "At which points in the Transformer is dropout applied during training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 3.594676000000618,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q011",
+        "type": "single",
+        "question": "What overall structure do most competitive neural sequence transduction models share, according to the Transformer paper's architecture section?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.540228300000308,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q012",
+        "type": "single",
+        "question": "By roughly how much does pre-training BERT-Base for 1M steps instead of 500k steps improve its MNLI accuracy?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6525517999998556,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q013",
+        "type": "single",
+        "question": "In BERT's masked language model pre-training, how is the deep bidirectional representation trained and what share of WordPiece tokens gets hidden?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.1630965000003926,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q014",
+        "type": "single",
+        "question": "What overall score did the large BERT variant reach on the official GLUE leaderboard, and what did OpenAI GPT score?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.3977967999999237,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q015",
+        "type": "single",
+        "question": "How does ELMo form the contextual representation of each token from its two language models?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.137221099999806,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q016",
+        "type": "single",
+        "question": "When BERT's data generator picks token positions for prediction, what are the chances the token is swapped for the mask symbol, a random token, or left unchanged?",
+        "recall@k": 1.0,
+        "mrr": 0.2,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.2311690999995335,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q017",
+        "type": "single",
+        "question": "How many parameters do the base and large versions of BERT have?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.4396436999995785,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q018",
+        "type": "single",
+        "question": "Why does BERT use different masking strategies during pre-training rather than always inserting the mask symbol?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.4404162999999244,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q019",
+        "type": "single",
+        "question": "In the BERT model-size experiments, how many labeled training examples does the MRPC task have, and did bigger models still help on it?",
+        "recall@k": 1.0,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.515864299999521,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q020",
+        "type": "single",
+        "question": "How were the BERT model-size ablation results on GLUE tasks averaged to reduce noise?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.273188000001028,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q021",
+        "type": "single",
+        "question": "Why did the BERT authors prefer one bidirectional model over training separate left-to-right and right-to-left models and concatenating them like ELMo?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.328644600000189,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q022",
+        "type": "single",
+        "question": "Besides masked language modeling, which second pre-training task does BERT use, and what does it train?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.384473499998421,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q023",
+        "type": "single",
+        "question": "For how many NLP tasks did BERT push the state of the art?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 2.36104080000041,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q024",
+        "type": "single",
+        "question": "What is the benefit of pre-training sentence or document encoders on unlabeled text and then fine-tuning them on a supervised task?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.4068729000009625,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q025",
+        "type": "single",
+        "question": "Why was one GLUE dataset left out of BERT's evaluation, and what baseline accuracy was involved?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.7603634000006423,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q026",
+        "type": "single",
+        "question": "How are sentence pairs built for BERT's binarized next sentence prediction pre-training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.192864099999497,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q027",
+        "type": "multi",
+        "question": "On which benchmarks do BERT and RAG each report state-of-the-art or leading results, and what GLUE score did BERT-Large reach compared with OpenAI GPT?",
+        "recall@k": 0.5,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6756999000008364,
+        "chunks": 5,
+        "sources": 3
+      },
+      {
+        "id": "q028",
+        "type": "multi",
+        "question": "How does LoRA initialize its modules for DeBERTa on MRPC, RTE and STS-B, and how does that compare with how RAG initializes its retriever?",
+        "recall@k": 0.5,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 3.1380356999998185,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q029",
+        "type": "single",
+        "question": "In low-rank adaptation of GPT-2 Medium on the E2E NLG Challenge, at which ranks do validation loss and BLEU each peak?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 3.5427611999984947,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q030",
+        "type": "single",
+        "question": "Why do LoRA's learned weights add no inference delay, unlike bottleneck adapter layers inserted into a network?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.111218399999416,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q031",
+        "type": "single",
+        "question": "What fundamental drawback of prefix tuning comes from setting aside part of the input sequence for adaptation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.7782889000009163,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q032",
+        "type": "single",
+        "question": "What are the two ways LoRA is combined with prefix methods in the WikiSQL and MNLI experiments?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6232576000002155,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q033",
+        "type": "single",
+        "question": "On WikiSQL and MultiNLI, how small can the LoRA rank be when adapting both query and value projections and still work?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.213359199999104,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q034",
+        "type": "single",
+        "question": "How are LoRA modules initialized for DeBERTa on MRPC, RTE and STS-B, and how are results aggregated?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 3.158803000000262,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q035",
+        "type": "single",
+        "question": "What kind of task is WikiSQL and how many training examples does it have?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.223809099999926,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q036",
+        "type": "single",
+        "question": "Which LoRA update matrix appears to have a higher intrinsic rank, the query or the value one, and what evidence shows it?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 3.146011400000134,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q037",
+        "type": "single",
+        "question": "What parameter budget was used on GPT-3 175B when comparing which attention weights to adapt with LoRA?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.3899170999993657,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q038",
+        "type": "single",
+        "question": "Why do adapter layers slow inference in small-batch online settings even though they have few parameters?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.7614998999997624,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q039",
+        "type": "single",
+        "question": "In prefix-embedding tuning, what is trainable about the inserted special tokens, and how does the parameter count scale?",
+        "recall@k": 1.0,
+        "mrr": 0.5,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.3038887000002433,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q040",
+        "type": "single",
+        "question": "How large can the inference latency slow-down from adapter layers get in an online short-sequence scenario?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.959293500000058,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q041",
+        "type": "single",
+        "question": "How similar are the top directions of LoRA's update matrix to the top directions of the pretrained weights?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.673241799999232,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q042",
+        "type": "single",
+        "question": "How many categories does the WebNLG dataset have and how many are seen during training?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 3.3133723999999347,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q043",
+        "type": "multi",
+        "question": "The Transformer encoder layer is built from two sub-layers; which of those sub-layer types does LoRA adapt and which does it freeze when applied to a Transformer?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.4,
+        "latency_sec": 2.221481499998845,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q044",
+        "type": "multi",
+        "question": "What practical cost does the Transformer's attention-only design reduce compared with recurrent models, and what cost does LoRA reduce compared with full fine-tuning of large language models?",
+        "recall@k": 0.5,
+        "mrr": 0.3333333333333333,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.267784200001188,
+        "chunks": 5,
+        "sources": 2
+      },
+      {
+        "id": "q045",
+        "type": "single",
+        "question": "Which pre-trained sequence-to-sequence network serves as the generator in the RAG models, and how large is it?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 1.9822265999991941,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q046",
+        "type": "single",
+        "question": "Why did the RAG authors evaluate TriviaQA on two different test sets, and which splits were they?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6834584999996878,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q047",
+        "type": "single",
+        "question": "How did RAG handle CuratedTrec, whose gold answers are regular expressions, to obtain a usable training target for answer generation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.061773600000379,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q048",
+        "type": "single",
+        "question": "By how much did RAG-Sequence beat the plain BART baseline on the Open MS-MARCO natural language generation task?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.9162501000009797,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q049",
+        "type": "single",
+        "question": "How is the retriever in RAG initialized and what is its document index called?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 1.6328672999989067,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q050",
+        "type": "single",
+        "question": "What happened to the crowd annotators who failed the control items in the RAG factuality human evaluation?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.7992706000004546,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q051",
+        "type": "single",
+        "question": "On which open-domain question answering benchmarks does RAG set the best published scores?",
+        "recall@k": 0.0,
+        "mrr": 0.0,
+        "context_precision@k": 0.0,
+        "latency_sec": 2.177897600000506,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q052",
+        "type": "single",
+        "question": "Why might the token-level marginalization variant of RAG be the best fit for generating Jeopardy clues?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.6127785999997286,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q053",
+        "type": "single",
+        "question": "How does RAG differ from retrieve-and-edit methods that fetch a similar training pair and revise it?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.519454699999187,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q054",
+        "type": "single",
+        "question": "What is the answer-from-clue format used to build the question-generation task for evaluating RAG outside standard QA?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 3.068533600000592,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q055",
+        "type": "single",
+        "question": "How does RAG-Sequence estimate the probability of a candidate output that was missing from some documents' beam search results?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 1.8635930000000371,
+        "chunks": 5,
+        "sources": 1
+      },
+      {
+        "id": "q056",
+        "type": "single",
+        "question": "What capability does drawing a different retrieved document for every output word give a RAG generator?",
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "context_precision@k": 0.2,
+        "latency_sec": 2.0225937999985035,
+        "chunks": 5,
+        "sources": 1
+      }
+    ]
+  }
+}
