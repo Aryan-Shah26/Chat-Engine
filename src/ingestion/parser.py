@@ -4,6 +4,8 @@ from pathlib import Path
 import fitz
 from bs4 import BeautifulSoup
 
+from src.core.config import settings
+
 IMAGE_DIR = "data/extracted_images"
 
 
@@ -25,6 +27,11 @@ def clean_extracted_text(text: str) -> str:
     return text.strip()
 
 
+def reflow_paragraphs(text: str) -> str:
+    """Joins hard line wraps inside a paragraph (single newlines); blank lines still separate paragraphs."""
+    return re.sub(r"(?<!\n)\n(?!\n)", " ", text)
+
+
 def parse_pdf(file_path: str | Path) -> list[dict]:
     file_path = Path(file_path)
     doc = None
@@ -33,8 +40,10 @@ def parse_pdf(file_path: str | Path) -> list[dict]:
         doc = fitz.open(file_path)
         for page in doc:
             try:
-                raw_text = page.get_text(sort=True)
+                raw_text = page.get_text(sort=settings.pdf_sort_text)
                 text = clean_extracted_text(raw_text)
+                if settings.reflow_text:
+                    text = reflow_paragraphs(text)
             except Exception:
                 # Skip pages that fail text extraction (e.g. corrupt graphic streams)
                 continue

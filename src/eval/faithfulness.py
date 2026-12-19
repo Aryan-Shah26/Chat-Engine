@@ -19,6 +19,6 @@ def faithfulness(client: LLMClient, answer: str, retrieved_docs: list) -> float:
     context = "\n\n".join(d.page_content for d in retrieved_docs)
     verdict = client.complete(
         [{"role": "user", "content": FAITHFULNESS_PROMPT.format(context=context, answer=answer)}],
-        max_tokens=5, temperature=0.0, model=settings.critic_model,
+        max_tokens=5, temperature=0.0, use_critic=True,
     )
     return 0.0 if verdict.strip().lower().startswith("yes") else 1.0

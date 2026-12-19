@@ -101,7 +101,7 @@ def _verify_one(client: LLMClient, claim: dict, retrieved_docs: list) -> dict:
             [{"role": "user", "content": VERIFY_PROMPT.format(context=context, claim=claim["text"])}],
             max_tokens=20,
             temperature=0.0,
-            model=settings.critic_model,
+            use_critic=True,
         )
         is_verified = verdict.strip().lower().startswith("yes") or "yes" in verdict.strip().lower().split()[:3]
     except Exception:

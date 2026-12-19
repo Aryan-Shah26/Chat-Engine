@@ -1,4 +1,10 @@
+import json
+import queue
+import threading
+from typing import Callable
+
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
 
 from src.agent.graph import build_agent_graph, run_agent
 from src.api.deps import get_collection_index, get_llm_client
@@ -13,16 +19,20 @@ from src.store.schemas import ChatRequest, ChatResponse
 
 router = APIRouter(prefix="/collections", tags=["chat"])
 
+PASSAGE_PREVIEW_CHARS = 600
 
-@router.post("/{collection_id}/chat", response_model=ChatResponse)
-def chat(collection_id: str, payload: ChatRequest):
+
+def _prepare(collection_id: str, payload: ChatRequest):
     if not db.get_collection(collection_id):
         raise HTTPException(404, "Collection not found")
-
     dense_r, bm25_r, _ = get_collection_index(collection_id, top_k=payload.top_k)
     if dense_r is None:
         raise HTTPException(400, "No documents indexed in this collection yet")
+    return dense_r, bm25_r
 
+
+def _run_chat(collection_id: str, payload: ChatRequest, dense_r, bm25_r, emit: Callable[[dict], None]) -> ChatResponse:
+    """The whole chat pipeline. `emit` receives {"type": "status"|"token", ...} progress events."""
     client = get_llm_client()
     mc = MetricsCollector()
     mc.start_timer("total")
@@ -30,6 +40,7 @@ def chat(collection_id: str, payload: ChatRequest):
 
     try:
         if payload.mode == "agentic":
+            emit({"type": "status", "text": "Agent is planning, retrieving and checking its confidence…"})
             mc.start_timer("agentic_loop")
             graph_app = build_agent_graph(client, dense_r, bm25_r, top_k=payload.top_k)
             result = run_agent(graph_app, payload.question)
@@ -42,6 +53,7 @@ def chat(collection_id: str, payload: ChatRequest):
             mc.record("chunks_retrieved", len(docs))
             mc.record("unique_sources", len({d.metadata.get("source") for d in docs}))
         else:
+            emit({"type": "status", "text": "Searching your documents…"})
             mc.start_timer("retrieval")
             if payload.mode == "multi_query":
                 queries = generate_multi_queries(client, payload.question, n=4)
@@ -54,8 +66,10 @@ def chat(collection_id: str, payload: ChatRequest):
                 docs = hybrid_search(payload.question, dense_r, bm25_r, top_k=payload.top_k, metrics=mc)
             mc.stop_timer("retrieval")
 
+            emit({"type": "status", "text": f"Writing an answer from {len(docs)} passages…"})
             mc.start_timer("generation")
-            result = generate_answer(client, docs, payload.question)
+            result = generate_answer(client, docs, payload.question, metrics=mc,
+                                     on_token=lambda t: emit({"type": "token", "text": t}))
             mc.stop_timer("generation")
             answer, sources = result["answer"], result["sources"]
     except RuntimeError as e:
@@ -66,6 +80,7 @@ def chat(collection_id: str, payload: ChatRequest):
     mc.record("answer_length_words", len(answer.split()))
 
     if payload.verify_citations:
+        emit({"type": "status", "text": "Checking citations against the sources…"})
         mc.start_timer("citation_verification")
         claims = extract_cited_claims(answer)
         mc.record("citations_extracted", len(claims))
@@ -89,4 +104,40 @@ def chat(collection_id: str, payload: ChatRequest):
     except Exception:
         pass  # metrics persistence is best-effort
 
-    return ChatResponse(answer=answer, sources=sources, metrics=metrics_dict)
+    passages = [
+        {"source": d.metadata.get("source"), "page": d.metadata.get("page"), "text": d.page_content[:PASSAGE_PREVIEW_CHARS]}
+        for d in docs
+    ]
+    return ChatResponse(answer=answer, sources=sources, metrics=metrics_dict, passages=passages)
+
+
+@router.post("/{collection_id}/chat", response_model=ChatResponse)
+def chat(collection_id: str, payload: ChatRequest):
+    dense_r, bm25_r = _prepare(collection_id, payload)
+    return _run_chat(collection_id, payload, dense_r, bm25_r, emit=lambda event: None)
+
+
+@router.post("/{collection_id}/chat/stream")
+def chat_stream(collection_id: str, payload: ChatRequest):
+    """Newline-delimited JSON events: status, token (raw draft), then final (verified answer + passages + metrics) or error."""
+    dense_r, bm25_r = _prepare(collection_id, payload)  # 404/400 stay ordinary HTTP errors
+    events: queue.Queue = queue.Queue()
+
+    def work():
+        try:
+            response = _run_chat(collection_id, payload, dense_r, bm25_r, events.put)
+            events.put({"type": "final", **response.model_dump()})
+        except HTTPException as e:
+            events.put({"type": "error", "detail": e.detail})
+        except Exception:
+            events.put({"type": "error", "detail": "Something went wrong while answering. Please try again."})
+        finally:
+            events.put(None)
+
+    threading.Thread(target=work, daemon=True).start()
+
+    def lines():
+        while (event := events.get()) is not None:
+            yield json.dumps(event) + "\n"
+
+    return StreamingResponse(lines(), media_type="application/x-ndjson")

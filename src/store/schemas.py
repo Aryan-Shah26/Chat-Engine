@@ -29,3 +29,4 @@ class ChatResponse(BaseModel):
     answer: str
     sources: list[str]
     metrics: dict = {}
+    passages: list[dict] = []  # retrieved passages (source, page, text preview) so clients can show what each citation points to

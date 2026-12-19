@@ -1,3 +1,5 @@
+import json
+import warnings
 from pathlib import Path
 
 from langchain_community.vectorstores import Chroma
@@ -12,6 +14,34 @@ _reranker = None
 
 def _chroma_path(collection_id: str) -> str:
     return str(Path(settings.data_dir) / collection_id / "chroma_db")
+
+
+# Settings that shape what is stored in a collection. A different embedder makes the stored vectors unusable
+# (wrong dimension or meaningless distances); the rest only make a collection inconsistent with new uploads.
+INDEX_KEYS = ("embedding_model", "chunk_size", "chunk_overlap", "pdf_sort_text", "reflow_text", "include_tables")
+
+
+def _manifest_path(collection_id: str) -> Path:
+    return Path(settings.data_dir) / collection_id / "index_config.json"
+
+
+def write_index_manifest(collection_id: str) -> None:
+    _manifest_path(collection_id).write_text(json.dumps({k: getattr(settings, k) for k in INDEX_KEYS}, indent=1), encoding="utf-8")
+
+
+def check_index_manifest(collection_id: str) -> None:
+    """Fail on an embedder mismatch, warn on other drift. Collections built before manifests existed are skipped."""
+    path = _manifest_path(collection_id)
+    if not path.exists():
+        return
+    built = json.loads(path.read_text(encoding="utf-8"))
+    if built.get("embedding_model") != settings.embedding_model:
+        raise ValueError(
+            f"Collection '{collection_id}' was indexed with embedding model '{built.get('embedding_model')}' but the "
+            f"app is configured for '{settings.embedding_model}'. Re-index the collection or restore the setting.")
+    drift = {k: (v, getattr(settings, k)) for k, v in built.items() if getattr(settings, k, v) != v}
+    if drift:
+        warnings.warn(f"Collection '{collection_id}' was indexed with different settings (built, now): {drift}")
 
 
 def get_embedder() -> HuggingFaceEmbeddings:
@@ -37,11 +67,13 @@ def build_chroma_retriever(chunks: list[dict], collection_id: str, top_k: int = 
         texts=texts, embedding=embedder, metadatas=metadatas,
         persist_directory=_chroma_path(collection_id),
     )
+    write_index_manifest(collection_id)
     return vectorstore.as_retriever(search_kwargs={"k": max(top_k * 6, 36)}), vectorstore
 
 
 def load_chroma_retriever(collection_id: str, top_k: int = 5):
     """Loads a persisted Chroma retriever for a collection_id."""
+    check_index_manifest(collection_id)
     embedder = get_embedder()
     vectorstore = Chroma(persist_directory=_chroma_path(collection_id), embedding_function=embedder)
     return vectorstore.as_retriever(search_kwargs={"k": max(top_k * 6, 36)}), vectorstore
@@ -67,7 +99,15 @@ def add_chroma_retriever(chunks: list[dict], vectorstore: Chroma):
 
 
 
+def _rerank_pool(docs: list) -> list:
+    n = settings.rerank_candidates
+    return docs[:n] if n else docs
+
+
 def rerank(query: str, docs: list, top_k: int = 5) -> list:
+    docs = _rerank_pool(docs)
+    if settings.reranker_model == "none":  # keep the fused (RRF) order
+        return docs[:top_k]
     reranker = get_reranker()
     pairs = [(query, doc.page_content) for doc in docs]
     scores = reranker.predict(pairs)
@@ -77,6 +117,9 @@ def rerank(query: str, docs: list, top_k: int = 5) -> list:
 
 def rerank_with_scores(query: str, docs: list, top_k: int = 5) -> tuple[list, list[float]]:
     """Like rerank() but also returns the cross-encoder scores of the top-k docs."""
+    docs = _rerank_pool(docs)
+    if settings.reranker_model == "none":
+        return docs[:top_k], [0.0] * len(docs[:top_k])
     reranker = get_reranker()
     pairs = [(query, doc.page_content) for doc in docs]
     scores = reranker.predict(pairs)

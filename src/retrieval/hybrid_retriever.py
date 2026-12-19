@@ -1,5 +1,6 @@
 from src.retrieval.retriever import build_chroma_retriever, load_chroma_retriever, add_chroma_retriever, rerank, rerank_with_scores
 from src.retrieval.bm25_retriever import build_bm25_retriever, load_bm25_retriever, add_bm25_retriever
+from src.core.config import settings
 from src.retrieval.fusion import reciprocal_rank_fusion
 
 
@@ -38,7 +39,7 @@ def hybrid_search(query: str, dense_retriever, bm25_retriever, top_k: int = 5, m
     """Dense + sparse retrieval, fused via RRF, then reranked with the cross-encoder."""
     dense_docs = dense_retriever.invoke(query)
     sparse_docs = bm25_retriever.invoke(query) if bm25_retriever else []
-    fused = reciprocal_rank_fusion(dense_docs, sparse_docs)
+    fused = reciprocal_rank_fusion(dense_docs, sparse_docs, weights=(settings.rrf_dense_weight, 1.0))
 
     if metrics is not None:
         metrics.record("dense_sparse_overlap", _compute_overlap(dense_docs, sparse_docs))
@@ -65,7 +66,7 @@ def multi_query_hybrid_search(queries: list[str], dense_retriever, bm25_retrieve
         sparse_docs = bm25_retriever.invoke(q) if bm25_retriever else []
         all_dense.extend(dense_docs)
         all_sparse.extend(sparse_docs)
-        per_query_fused.append(reciprocal_rank_fusion(dense_docs, sparse_docs))
+        per_query_fused.append(reciprocal_rank_fusion(dense_docs, sparse_docs, weights=(settings.rrf_dense_weight, 1.0)))
     fused = reciprocal_rank_fusion(*per_query_fused)
 
     if metrics is not None:
@@ -102,7 +103,7 @@ def multi_source_search(query: str, dense_retriever, bm25_retriever, sources: li
         sparse_docs = [d for d in all_sparse_raw if d.metadata.get("source") == source]
         all_dense.extend(dense_docs)
         all_sparse.extend(sparse_docs)
-        fused = reciprocal_rank_fusion(dense_docs, sparse_docs)
+        fused = reciprocal_rank_fusion(dense_docs, sparse_docs, weights=(settings.rrf_dense_weight, 1.0))
         per_source_docs = rerank(query, fused, top_k=top_k_per_source)
         all_candidates.extend(per_source_docs)
 

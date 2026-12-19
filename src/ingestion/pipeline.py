@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from src.core.config import settings
 from src.ingestion.chunker import chunk
 from src.ingestion.parser import extract_tables, parse_file
 from src.retrieval.hybrid_retriever import add_to_hybrid_index, build_hybrid_index
@@ -19,7 +20,7 @@ def ingest_document(file_path: str | Path, collection_id: str, vectorstore=None,
     pages = parse_file(file_path)
     chunks = chunk(pages)
 
-    if file_path.suffix.lower() == ".pdf":
+    if file_path.suffix.lower() == ".pdf" and settings.include_tables:
         try:
             chunks += extract_tables(file_path)
         except Exception:

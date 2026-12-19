@@ -51,14 +51,17 @@ def build_agent_graph(client: LLMClient, dense_retriever, bm25_retriever, top_k:
         context = "\n\n".join(doc.page_content for doc in state["retrieved"])
         score_str = client.complete(
             [{"role": "user", "content": CRITIC_PROMPT.format(question=state["question"], context=context)}],
-            max_tokens=5, temperature=0.0, model=settings.critic_model,
+            max_tokens=5, temperature=0.0, use_critic=True,
         )
+        parse_failed = False
         try:
             score = float(score_str)
         except ValueError:
-            score = 0.0
+            score, parse_failed = 0.0, True  # treated as "no confidence", but visible in metrics
         elapsed = round(time.perf_counter() - t0, 4)
         m = dict(state.get("metrics", {}))
+        if parse_failed:
+            m["critic_parse_failures"] = m.get("critic_parse_failures", 0) + 1
         m["critic_sec"] = m.get("critic_sec", 0) + elapsed
         m["critic_confidence"] = round(score, 4)
         # Track confidence history for delta computation
