@@ -1,0 +1,30 @@
+# "Vellum & Vermilion": warm paper, ink text, one vermilion accent. Fonts are loaded in ui/theme.css (with serif/sans fallbacks).
+[theme]
+base = "light"
+primaryColor = "#B8432B"
+backgroundColor = "#F6F0E4"
+secondaryBackgroundColor = "#EDE4D2"
+textColor = "#2A241D"
+linkColor = "#8E3522"
+borderColor = "#D9CDB5"
+codeBackgroundColor = "#EFE6D3"
+codeTextColor = "#7A2616"
+font = "Manrope, sans-serif"
+headingFont = "Fraunces, Georgia, serif"
+codeFont = "JetBrains Mono, monospace"
+baseRadius = "0.5rem"
+# badge / status palette, re-tuned to sit on the paper
+redColor = "#B8432B"
+orangeColor = "#C9922E"
+yellowColor = "#D9B44A"
+greenColor = "#5E7B4C"
+blueColor = "#2F5D62"
+violetColor = "#6B4E71"
+grayColor = "#8C7A5B"
+chartCategoricalColors = ["#B8432B", "#2F5D62", "#C9922E", "#6B4E71", "#5E7B4C", "#8C7A5B", "#9C6644", "#44646B"]
+chartSequentialColors = ["#F6E7D4", "#F0D3B8", "#E7B999", "#DC9A78", "#CF7B59", "#C0603F", "#B8432B", "#9B3623", "#7A2616", "#561A0E"]
+
+[theme.sidebar]
+backgroundColor = "#EADFC8"
+secondaryBackgroundColor = "#F6F0E4"
+borderColor = "#D2C4A5"

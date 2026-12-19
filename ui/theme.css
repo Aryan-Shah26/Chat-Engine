@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --paper: #F6F0E4;
+  --paper-deep: #EDE4D2;
+  --ink: #2A241D;
+  --ink-soft: #6F6455;
+  --rule: #D9CDB5;
+  --vermilion: #B8432B;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "Fraunces", Georgia, serif;
+}
+
+/* ---- canvas: paper with a faint warm light from the top-left ---- */
+.stApp {
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0) 70%),
+    radial-gradient(900px 600px at 100% 100%, rgba(184, 67, 43, 0.05), rgba(184, 67, 43, 0) 65%),
+    var(--paper);
+}
+[data-testid="stHeader"] { background: transparent; }
+.stAppDeployButton { display: none; }
+.block-container { padding-top: 2.2rem; max-width: 62rem; }
+
+/* ---- masthead ---- */
+.masthead { text-align: center; padding: 0.6rem 0 1.4rem; }
+.masthead .overline {
+  font: 600 0.72rem/1 "Manrope", sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: var(--vermilion);
+}
+.masthead h1 {
+  font-family: var(--display); font-weight: 650; font-size: 3.1rem; letter-spacing: -0.015em;
+  line-height: 1.05; margin: 0.7rem 0 0.5rem; padding: 0; color: var(--ink);
+}
+.masthead .tagline { font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--ink-soft); margin: 0; }
+.masthead .ornament { display: flex; align-items: center; gap: 0.9rem; max-width: 22rem; margin: 1.2rem auto 0; color: var(--vermilion); }
+.masthead .ornament::before, .masthead .ornament::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* ---- tabs ---- */
+[data-baseweb="tab-list"] { gap: 1.6rem; border-bottom: 1px solid var(--rule); justify-content: center; }
+button[role="tab"] { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.76rem; padding-bottom: 0.7rem; }
+[data-baseweb="tab-highlight"] { background-color: var(--vermilion); height: 2px; }
+
+/* ---- conversation ---- */
+[data-testid="stChatMessage"] { background: transparent; padding: 0.9rem 0.2rem; gap: 0.9rem; }
+/* Streamlit labels each message body "Chat message from user|assistant"; avatars with custom icons use other test ids. */
+[data-testid="stChatMessage"] [data-testid^="stChatMessageAvatar"] { background: transparent !important; border: 1px solid var(--rule); color: var(--ink-soft); }
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) [data-testid^="stChatMessageAvatar"] { border-color: var(--vermilion); color: var(--vermilion); }
+/* the asker: a quiet italic line. the answer: a page with a vermilion margin rule */
+[aria-label="Chat message from user"] [data-testid="stMarkdownContainer"] p { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink-soft); }
+[aria-label="Chat message from assistant"] {
+  background: rgba(255, 253, 247, 0.72); border: 1px solid var(--rule); border-left: 3px solid var(--vermilion);
+  border-radius: 4px 12px 12px 4px; padding: 1.05rem 1.4rem 0.9rem; box-shadow: 0 1px 0 rgba(42, 36, 29, 0.04), 0 10px 28px -18px rgba(42, 36, 29, 0.35);
+}
+[aria-label="Chat message from assistant"] [data-testid="stMarkdownContainer"] p { font-family: var(--serif); font-size: 1.12rem; line-height: 1.72; }
+.footnotes-label {
+  font: 600 0.7rem/1 "Manrope", sans-serif; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft);
+  border-top: 1px solid var(--rule); padding-top: 0.8rem; margin: 0.9rem 0 0.4rem;
+}
+
+/* ---- input ---- */
+[data-testid="stChatInput"] { border-radius: 14px; border: 1px solid var(--rule); background: rgba(255, 253, 247, 0.9); box-shadow: 0 8px 24px -16px rgba(42, 36, 29, 0.4); }
+[data-testid="stChatInput"]:focus-within { border-color: var(--vermilion); box-shadow: 0 0 0 3px rgba(184, 67, 43, 0.12); }
+
+/* ---- example prompts ---- */
+.stButton > button { border-radius: 999px; border: 1px solid var(--rule); background: rgba(255, 253, 247, 0.7); font-family: var(--serif); font-style: italic; transition: all 0.15s ease; }
+.stButton > button:hover { border-color: var(--vermilion); color: var(--vermilion); transform: translateY(-1px); }
+
+/* ---- footnote cards, panels ---- */
+[data-testid="stExpander"] { border: 1px solid var(--rule); border-radius: 10px; background: rgba(255, 253, 247, 0.55); }
+[data-testid="stExpander"] summary { font-weight: 600; font-size: 0.92rem; }
+[data-testid="stStatus"] { border-radius: 10px; border: 1px dashed var(--rule); background: transparent; }
+
+/* ---- numbers ---- */
+[data-testid="stMetric"] { background: rgba(255, 253, 247, 0.6); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem 1rem; }
+[data-testid="stMetricLabel"] p { font: 600 0.68rem/1.2 "Manrope", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+[data-testid="stMetricValue"] { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+
+/* ---- sidebar ---- */
+[data-testid="stSidebar"] h2 { font-family: var(--display); font-weight: 650; letter-spacing: -0.01em; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: var(--ink-soft); }
+::selection { background: rgba(184, 67, 43, 0.22); }
