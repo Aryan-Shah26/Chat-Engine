@@ -1,11 +1,15 @@
 """Headless UI tests (Streamlit AppTest) against a faked API: no server, no LLM."""
 import json
 from unittest.mock import MagicMock, patch
+from pathlib import Path
 
 import pytest
 import requests
 import streamlit as st
 from streamlit.testing.v1 import AppTest
+
+# Absolute: newer Streamlit resolves relative paths against this file, not the cwd.
+APP = Path(__file__).resolve().parent.parent / "ui" / "app.py"
 
 EVENTS = [
     {"type": "status", "text": "Searching your documents…"},
@@ -37,7 +41,7 @@ def fake_post(url, **kw):
 def app():
     st.cache_data.clear()
     with patch("requests.get", side_effect=fake_get), patch("requests.post", side_effect=fake_post) as post:
-        at = AppTest.from_file("ui/app.py", default_timeout=30).run()
+        at = AppTest.from_file(str(APP), default_timeout=30).run()
         at.post = post
         yield at
 
@@ -63,5 +67,5 @@ def test_changing_a_setting_does_not_ask_the_question_again(app):
 def test_api_down_shows_a_message_not_a_traceback():
     st.cache_data.clear()
     with patch("requests.get", side_effect=requests.ConnectionError("refused")):
-        at = AppTest.from_file("ui/app.py", default_timeout=30).run()
+        at = AppTest.from_file(str(APP), default_timeout=30).run()
     assert not at.exception and any("Can't reach the API" in e.value for e in at.error)
